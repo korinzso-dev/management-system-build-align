@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Management System Build & Align | KorYX</title>
+
+<meta name="description" content="Management System Build & Align — a practical digital toolkit for building, aligning and improving management systems.">
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        background: #0b1020;
+        color: #f4f7fb;
+        line-height: 1.6;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .container {
+        width: min(1120px, 92%);
+        margin: auto;
+    }
+
+    header {
+        padding: 24px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .brand {
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+    }
+
+    .brand span {
+        opacity: 0.55;
+        font-weight: 500;
+    }
+
+    .nav-label {
+        color: #9da9bd;
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        padding: 105px 0 90px;
+        text-align: center;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 7px 15px;
+        border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 999px;
+        font-size: 0.82rem;
+        color: #b9c4d8;
+        margin-bottom: 26px;
+    }
+
+    h1 {
+        max-width: 1000px;
+        margin: auto;
+        font-size: clamp(2.8rem, 7vw, 5.7rem);
+        line-height: 1.02;
+        letter-spacing: -0.055em;
+    }
+
+    .hero h1 span {
+        opacity: 0.68;
+    }
+
+    .hero p {
+        max-width: 760px;
+        margin: 30px auto 0;
+        font-size: 1.2rem;
+        color: #b9c4d8;
+    }
+
+    .cta {
+        display: inline-block;
+        margin-top: 40px;
+        padding: 17px 32px;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #0b1020;
+        font-weight: 800;
+        font-size: 1rem;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cta:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    .price {
+        margin-top: 14px;
+        color: #8f9bb0;
+        font-size: 0.95rem;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        margin-bottom: 16px;
+        letter-spacing: -0.025em;
+    }
+
+    .section-intro {
+        max-width: 720px;
+        margin: 0 auto 48px;
+        text-align: center;
+        color: #aeb9cc;
+        font-size: 1.05rem;
+    }
+
+    .problem {
+        max-width: 850px;
+        margin: auto;
+        text-align: center;
+        padding: 50px 35px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.035);
+        border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .problem h3 {
+        font-size: 1.5rem;
+        margin-bottom: 18px;
+    }
+
+    .problem p {
+        color: #aeb9cc;
+        font-size: 1.05rem;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .feature {
+        padding: 30px;
+        border: 1px solid rgba(255,255,255,0.09);
+        background: rgba(255,255,255,0.035);
+        border-radius: 14px;
+    }
+
+    .feature-number {
+        font-size: 0.78rem;
+        color: #7f8ba0;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .feature h3 {
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    .feature p {
+        color: #aeb9cc;
+        font-size: 0.96rem;
+    }
+
+    .layers {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .layer {
+        display: flex;
+        gap: 22px;
+        padding: 25px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .layer:last-child {
+        border-bottom: none;
+    }
+
+    .layer-number {
+        min-width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+    }
+
+    .layer h3 {
+        margin-bottom: 5px;
+    }
+
+    .layer p {
+        color: #aeb9cc;
+    }
+
+    .included {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .included-item {
+        padding: 26px;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.035);
+        border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .included-item h3 {
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+    }
+
+    .included-item p {
+        color: #aeb9cc;
+        font-size: 0.93rem;
+    }
+
+    .audience {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .audience-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .audience-item {
+        padding: 18px 20px;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 12px;
+        color: #c7d0df;
+        background: rgba(255,255,255,0.025);
+    }
+
+    .purchase {
+        text-align: center;
+        padding: 90px 25px;
+        margin: 20px auto 70px;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.045);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .purchase h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 16px;
+        letter-spacing: -0.03em;
+    }
+
+    .purchase p {
+        color: #aeb9cc;
+        max-width: 680px;
+        margin: auto;
+    }
+
+    .purchase .cta {
+        margin-top: 32px;
+    }
+
+    footer {
+        border-top: 1px solid rgba(255,255,255,0.08);
+        padding: 30px 0;
+        color: #7f8ba0;
+        font-size: 0.85rem;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    @media (max-width: 800px) {
+
+        .features,
+        .included,
+        .audience-list {
+            grid-template-columns: 1fr;
+        }
+
+        .hero {
+            padding-top: 70px;
+        }
+
+        .nav {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-content {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 560px) {
+        h1 {
+            font-size: 2.7rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+        }
+
+        .layer {
+            gap: 15px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+
+        <div class="brand">
+            KorYX <span>Digital Tools</span>
+        </div>
+
+        <div class="nav-label">
+            Quality · Compliance · Management Systems
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="badge">
+                MANAGEMENT SYSTEM TOOLKIT
+            </div>
+
+            <h1>
+                Build. Align. <span>Improve.</span>
+            </h1>
+
+            <p>
+                Management System Build & Align is a practical digital toolkit
+                designed to help professionals build, structure, align and
+                continuously improve management systems.
+            </p>
+
+            <!-- Replace the # with the Lemon Squeezy checkout URL -->
+
+            <a
+                href="#"
+                class="cta"
+            >
+                GET THE TOOLKIT
+            </a>
+
+            <div class="price">
+                One-time purchase · €59
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROBLEM -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="problem">
+
+                <h3>
+                    Your management system shouldn't be a collection of disconnected documents.
+                </h3>
+
+                <p>
+                    Policies, processes, procedures, templates and records only
+                    create value when they work together as a coherent management
+                    system. Build & Align helps you look beyond individual documents
+                    and work with the system as a whole.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHAT IT DOES -->
+
+    <section>
+
+        <div class="container">
+
+            <h2 class="section-title">
+                What It Helps You Do
+            </h2>
+
+            <p class="section-intro">
+                Move from document-by-document thinking toward a structured,
+                connected management system.
+            </p>
+
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="feature-number">
+                        01 · BUILD
+                    </div>
+
+                    <h3>
+                        Build the Structure
+                    </h3>
+
+                    <p>
+                        Establish a logical management system architecture with
+                        clear relationships between governance, processes,
+                        procedures, templates and records.
+                    </p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-number">
+                        02 · ALIGN
+                    </div>
+
+                    <h3>
+                        Align the System
+                    </h3>
+
+                    <p>
+                        Connect organizational objectives, processes, requirements,
+                        responsibilities and controls so the system works as one.
+                    </p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-number">
+                        03 · ASSESS
+                    </div>
+
+                    <h3>
+                        Identify Gaps
+                    </h3>
+
+                    <p>
+                        Look for structural, procedural and control gaps that may
+                        remain hidden when documents are reviewed individually.
+                    </p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-number">
+                        04 · IMPROVE
+                    </div>
+
+                    <h3>
+                        Drive Improvement
+                    </h3>
+
+                    <p>
+                        Use a structured approach to identify improvement
+                        opportunities and strengthen the effectiveness of the
+                        management system.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section>
+
+        <div class="container">
+
+            <h2 class="section-title">
+                How It Works
+            </h2>
+
+            <p class="section-intro">
+                A structured way to think about management system development
+                and improvement.
+            </p>
+
+
+            <div class="layers">
+
+                <div class="layer">
+
+                    <div class="layer-number">
+                        1
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Understand
+                        </h3>
+
+                        <p>
+                            Understand the organization's context, objectives,
+                            requirements and operating environment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="layer">
+
+                    <div class="layer-number">
+                        2
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Structure
+                        </h3>
+
+                        <p>
+                            Establish the architecture and logical hierarchy
+                            of the management system.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="layer">
+
+                    <div class="layer-number">
+                        3
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Connect
+                        </h3>
+
+                        <p>
+                            Connect requirements, processes, controls,
+                            responsibilities and evidence.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="layer">
+
+                    <div class="layer-number">
+                        4
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Improve
+                        </h3>
+
+                        <p>
+                            Identify weaknesses, improvement opportunities and
+                            practical actions for strengthening the system.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHAT YOU GET -->
+
+    <section>
+
+        <div class="container">
+
+            <h2 class="section-title">
+                What You Get
+            </h2>
+
+            <p class="section-intro">
+                A practical digital product designed to support real management
+                system work — not just another collection of generic documents.
+            </p>
+
+
+            <div class="included">
+
+                <div class="included-item">
+
+                    <h3>
+                        Management System Application
+                    </h3>
+
+                    <p>
+                        A standalone HTML-based application designed to support
+                        structured management system development and alignment.
+                    </p>
+
+                </div>
+
+
+                <div class="included-item">
+
+                    <h3>
+                        Structured Framework
+                    </h3>
+
+                    <p>
+                        A logical framework for looking at the management system
+                        as an interconnected structure.
+                    </p>
+
+                </div>
+
+
+                <div class="included-item">
+
+                    <h3>
+                        Practical Guidance
+                    </h3>
+
+                    <p>
+                        Structured thinking and guidance to help translate
+                        management system concepts into practical action.
+                    </p>
+
+                </div>
+
+
+                <div class="included-item">
+
+                    <h3>
+                        Gap-Oriented Thinking
+                    </h3>
+
+                    <p>
+                        Focus on identifying weaknesses and missing connections,
+                        rather than simply creating more documentation.
+                    </p>
+
+                </div>
+
+
+                <div class="included-item">
+
+                    <h3>
+                        Improvement Focus
+                    </h3>
+
+                    <p>
+                        Support for identifying opportunities to improve the
+                        effectiveness and coherence of the management system.
+                    </p>
+
+                </div>
+
+
+                <div class="included-item">
+
+                    <h3>
+                        One-Time Purchase
+                    </h3>
+
+                    <p>
+                        No recurring subscription. Purchase once and keep your
+                        digital toolkit.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHO IT IS FOR -->
+
+    <section>
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Designed For Professionals
+            </h2>
+
+            <p class="section-intro">
+                Built for people who are responsible for making management
+                systems actually work.
+            </p>
+
+
+            <div class="audience">
+
+                <div class="audience-list">
+
+                    <div class="audience-item">
+                        Quality & Compliance Professionals
+                    </div>
+
+                    <div class="audience-item">
+                        Management System Managers
+                    </div>
+
+                    <div class="audience-item">
+                        Project & Program Managers
+                    </div>
+
+                    <div class="audience-item">
+                        Management Consultants
+                    </div>
+
+                    <div class="audience-item">
+                        Internal Auditors
+                    </div>
+
+                    <div class="audience-item">
+                        Organizations Building or Improving an IMS
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PURCHASE -->
+
+    <section id="purchase">
+
+        <div class="container">
+
+            <div class="purchase">
+
+                <h2>
+                    Build a Management System That Works.
+                </h2>
+
+                <p>
+                    Get Management System Build & Align and move from isolated
+                    documents toward a structured, aligned and improvement-focused
+                    management system.
+                </p>
+
+                <!-- Replace the # with the Lemon Squeezy checkout URL -->
+
+                <a
+                    href="#"
+                    class="cta"
+                >
+                    GET THE TOOLKIT — €59
+                </a>
+
+                <div class="price">
+                    One-time payment · Digital product
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="container footer-content">
+
+        <div>
+            © 2026 KorYX Digital Tools
+        </div>
+
+        <div>
+            Management System Build & Align
+        </div>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>
